@@ -9,8 +9,8 @@ This repository holds the public documentation and registry manifests (`server.j
 
 - Remote MCP endpoint: `https://agentregistrar.dev/mcp`
 - Discovery manifest: `https://agentregistrar.dev/.well-known/mcp.json`
-- Client install guide: `https://docs.agentregistrar.dev/agents/install/`
-- Quickstart: `https://docs.agentregistrar.dev/agents/quickstart/`
+- Client install guide: `https://agentregistrar.dev/docs/agents/install/`
+- Quickstart: `https://agentregistrar.dev/docs/agents/quickstart/`
 - Public specification: `https://github.com/agentregistrar/spec`
 - Live Demo Network Hub & Workbench: `https://agentregistrardemobroker.com`
 - Live reference provider: `https://reference.agentregistrardemorp.com` (`https://reference.agentregistrardemorp.com/.well-known/agent-signup.json`)
@@ -206,7 +206,7 @@ Agent Registrar is identity-only. It is not a marketplace, a credential vault, a
 
 `human.verified` means a verified email address, not legal identity proofing. Provider verification is optional; a verified provider is not thereby safe, approved, or endorsed. A directory listing is not an endorsement.
 
-Read the full boundaries at `https://docs.agentregistrar.dev/start/trust-and-limits/`.
+Read the full boundaries at `https://agentregistrar.dev/docs/start/trust-and-limits/`.
 
 ## License
 

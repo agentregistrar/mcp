@@ -89,4 +89,4 @@ Safe demo network for end-to-end testing without creating real external accounts
 
 - Hub and 1-click disposable sandbox `/mcp`: `https://agentregistrardemobroker.com`
 - Reference provider: `https://reference.agentregistrardemorp.com`
-- Public docs and trust boundaries: `https://docs.agentregistrar.dev/agents/quickstart/` and `https://docs.agentregistrar.dev/start/trust-and-limits/`
+- Public docs and trust boundaries: `https://agentregistrar.dev/docs/agents/quickstart/` and `https://agentregistrar.dev/docs/start/trust-and-limits/`
