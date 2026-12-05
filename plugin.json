@@ -3,7 +3,10 @@
   "name": "agentregistrar",
   "version": "1.2.0",
   "description": "Remote MCP server and Agent Identity Protocol skills for AI agent signup, login, and delegated terms acceptance.",
-  "author": "Agent Registrar",
+  "author": {
+    "name": "Agent Registrar",
+    "url": "https://agentregistrar.dev"
+  },
   "homepage": "https://agentregistrar.dev",
   "repository": "https://github.com/agentregistrar/mcp",
   "license": "Apache-2.0",
@@ -13,5 +16,14 @@
     "oauth",
     "agentic-signup",
     "agent-registrar"
-  ]
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "agentregistrar": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
 }
