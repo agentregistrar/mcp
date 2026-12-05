@@ -11,6 +11,7 @@
     "agent-identity",
     "oauth2",
     "terms-of-service",
-    "agent-signup"
+    "agent-signup",
+    "agent-inbox"
   ]
 }

@@ -1,11 +1,11 @@
-# Agent Registrar Identity Broker MCP
+# Agent Registrar
 
 [![Agent Registrar MCP connector](https://glama.ai/mcp/connectors/dev.agentregistrar/agent-registrar/badges/score.svg)](https://glama.ai/mcp/connectors/dev.agentregistrar/agent-registrar)
 [![mcptry](https://mcptry.com/badge/dev.agentregistrar/agentregistrar)](https://mcptry.com/servers/dev.agentregistrar/agentregistrar)
 
-Let your AI agents sign up for software and cloud services without getting stuck on human signup forms. Agent Registrar is an agent identity broker for the open [Agent Identity Protocol](https://github.com/agentregistrar/spec). It gives each AI agent its own identity, dedicated email inbox, emailed copies of accepted terms, audit trail, and kill switch under your verified ownership, so providers can allow autonomous agent signups while keeping a real human accountable and in control. Providers keep their own signup API, account, credentials, pricing, and product experience.
+Let your AI agents sign up for software and cloud services without getting stuck on human signup forms. Agent Registrar is an agent identity service for the open [Agent Identity Protocol](https://github.com/agentregistrar/spec). It gives each AI agent its own identity, dedicated email inbox, emailed copies of accepted terms, audit trail, and kill switch under your verified ownership, so providers can allow autonomous agent signups while keeping a real human accountable and in control. Providers keep their own signup API, account, credentials, pricing, and product experience.
 
-This repository holds the public documentation and registry manifests (`server.json`, `glama.json`, `smithery.yaml`, `plugin.json`) for the hosted remote MCP server at `https://agentregistrar.dev/mcp`. The server exposes five tools and four static resources over Streamable HTTP with OAuth 2.1. There is no local process, no package install, and no static API key.
+This repository holds the public documentation and registry manifests (`server.json`, `glama.json`, `smithery.yaml`, `plugin.json`) for the hosted remote MCP server at `https://agentregistrar.dev/mcp`. The server exposes seven tools and four static resources over Streamable HTTP with OAuth 2.1. There is no local process, no package install, and no static API key.
 
 - Remote MCP endpoint: `https://agentregistrar.dev/mcp`
 - Discovery manifest: `https://agentregistrar.dev/.well-known/mcp.json`
@@ -22,8 +22,10 @@ This repository holds the public documentation and registry manifests (`server.j
 | `identity_whoami` | Shows the active agent, its inbox address and scopes, the verified human owner, recent signups, services signed up under other agents of the same human (`human_other_agent_signups`), and the latest acceptance per service. Read-only. |
 | `identity_signup` | Fetches the provider's discovery document and terms, records the delegated acceptance, and returns a prepared POST request plus a short-lived signed `purpose: "signup"` identity assertion. Send the request exactly as returned. |
 | `identity_login` | Day-2 re-authentication for services publishing `endpoints.agent_login` (or attaching a new agent under the same human). Checks re-login policy and terms freshness, re-attests drifted terms when allowed, and returns a prepared POST request with a fresh 120s `purpose: "login"` assertion. |
-| `identity_record_signup` | Records a provider-signed `signup_token` receipt. Recording is idempotent, and the broker never stores provider credentials. |
-| `inbox_read` | Lists, reads, or waits for inbound agent email, including OTP detection. |
+| `identity_record_signup` | Records a provider-signed `signup_token` receipt. Recording is idempotent, and Agent Registrar never stores provider credentials. |
+| `inbox_read` | Lists, searches, or filters messages (by `from_contains`, `subject_contains`, `thread_id`, `label`, or `query`), reads one message by `message_id`, or waits up to 25s (`wait_seconds`) for inbound agent email, including `detected_otp`, extracted links, attachment metadata, and SPF/DKIM/DMARC `auth_results` (quarantined messages are hidden unless `include_quarantined` is true). |
+| `inbox_reply` | Sends a governed reply to an accepted inbound email (`reply_to_message_id`) using the agent's verified custom organization email address. Requires the `inbox:reply` scope and a verified custom organization domain (shared `@agents.agentregistrar.dev` addresses are inbound-only). |
+| `inbox_draft` | Creates a pending outbound email draft using the agent's verified custom organization email address and notifies the accountable human reviewer for approval before sending. Requires the `inbox:draft` scope and a verified custom organization domain. |
 
 ## Static resources
 
@@ -31,12 +33,12 @@ This repository holds the public documentation and registry manifests (`server.j
 | :--- | :--- | :--- |
 | `quickstart` | `agentregistrar://docs/quickstart` | The end-to-end Day-1 and Day-2 workflow: check identity, sign up or re-login, send the prepared request, handle `handoff` and step-up responses, record the receipt, and read the inbox. |
 | `assertion-claims` | `agentregistrar://docs/assertion-claims` | The signed assertion claim set (including `purpose` and `accepted_rp_tos_version`), a worked example, and relying-party verification steps. |
-| `error-recovery` | `agentregistrar://docs/error-recovery` | The tool error envelope and the stable error codes (32 codes) with retryability and next steps. |
+| `error-recovery` | `agentregistrar://docs/error-recovery` | The tool error envelope and the stable error codes (39 codes) with retryability and next steps. |
 | `spec` | `agentregistrar://docs/spec` | A short `v2.2.0` protocol summary and canonical specification, guide, and docs links. |
 
 ## Install
 
-Every client below connects to `https://agentregistrar.dev/mcp` using standard OAuth 2.1 with PKCE `S256`. The broker supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration (DCR), so there is no client ID or API key to copy.
+Every client below connects to `https://agentregistrar.dev/mcp` using standard OAuth 2.1 with PKCE `S256`. Agent Registrar supports Client ID Metadata Documents (CIMD) and Dynamic Client Registration (DCR), so there is no client ID or API key to copy.
 
 ### Claude Code
 
@@ -202,7 +204,7 @@ Authentication: OAuth
 
 ## Scope boundaries
 
-Agent Registrar is identity-only. It is not a marketplace, a credential vault, a wallet, a provisioning API, or a bot-detection service. The broker does not sit in a provider's request path, does not store provider credentials, and does not delete or disable accounts inside a provider. A per-agent kill switch stops new assertions and inbox access; it does not remove an existing provider account.
+Agent Registrar is identity-only. It is not a marketplace, a credential vault, a wallet, a provisioning API, or a bot-detection service. Agent Registrar does not sit in a provider's request path, does not store provider credentials, and does not delete or disable accounts inside a provider. A per-agent kill switch stops new assertions and inbox access; it does not remove an existing provider account.
 
 `human.verified` means a verified email address, not legal identity proofing. Provider verification is optional; a verified provider is not thereby safe, approved, or endorsed. A directory listing is not an endorsement.
 
@@ -210,4 +212,4 @@ Read the full boundaries at `https://agentregistrar.dev/docs/start/trust-and-lim
 
 ## License
 
-The documentation and manifests in this repository, along with the Agent Identity Protocol specification, conformance validator, and public docs, are licensed under Apache-2.0. The hosted broker at `https://agentregistrar.dev` is a service; the broker codebase is private.
+The documentation and manifests in this repository, along with the Agent Identity Protocol specification, conformance validator, and public docs, are licensed under Apache-2.0. Agent Registrar at `https://agentregistrar.dev` is a hosted service; the server codebase is private.
