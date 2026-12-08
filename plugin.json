@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentregistrar",
-  "version": "1.3.0",
-  "description": "8-tool remote MCP server (identity_whoami, identity_signup, identity_login, identity_record_signup, identity_attest, inbox_read, inbox_reply, inbox_draft) providing per-agent identity, deterministic guarded inboxes, open-protocol external signups (AIP v2.4.0, auth.md, Bridge Signup), and MPP API request attestations, paired with @agentregistrar/cli (arctl router) for customer-side MCP access control.",
+  "version": "1.4.0",
+  "description": "9-tool remote MCP server (identity_whoami, identity_signup, identity_login, identity_record_signup, identity_attest, identity_wag, inbox_read, inbox_reply, inbox_draft) providing per-agent identity, Workload Authorization Grants (WAG), agent inboxes, open-protocol external signups (AIP v2.4.0, auth.md, Bridge Signup), and MPP API request attestations, paired with @agentregistrar/cli (arctl router) for customer-side MCP access control.",
   "author": {
     "name": "Agent Registrar",
     "url": "https://agentregistrar.dev"
@@ -14,6 +14,8 @@
     "agent-identity",
     "mcp",
     "oauth",
+    "wag",
+    "workload-identity",
     "agentic-signup",
     "agent-registrar"
   ],

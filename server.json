@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.agentregistrar/agentregistrar",
   "title": "Agent Registrar",
-  "description": "Per-agent identity, guarded inboxes, external signups, and API attestations under human owners.",
-  "version": "1.3.0",
+  "description": "Developer-first Agent Identity Provider: per-agent identity, Workload Authorization Grants (WAG), agent inboxes, external signups, and API attestations.",
+  "version": "1.4.0",
   "websiteUrl": "https://agentregistrar.dev",
   "icons": [
     {

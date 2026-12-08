@@ -1,7 +1,7 @@
 ---
 name: agentregistrar
-description: Give AI agents their own identity, deterministic guarded email inbox, delegated external signup/login, and MPP API request attestations via Agent Registrar MCP.
-version: 1.3.0
+description: Give AI agents their own identity, Workload Authorization Grants (WAG), agent inbox, delegated external signup/login, and MPP API request attestations via Agent Registrar MCP.
+version: 1.4.0
 author: Agent Registrar
 metadata:
   openclaw:
@@ -13,14 +13,14 @@ metadata:
 
 # Agent Registrar
 
-Use the Agent Registrar MCP server (`https://agentregistrar.dev/mcp`) to give each agent its own persistent identity, deterministic guarded email inbox, open-protocol external signup and login (`/.well-known/agent-signup.json`, `auth.md`, or Bridge Signup fallback), and `identity_attest` API request attestations (`mpp-attestation+jwt`). For customer-side MCP tool, SQL, and argument guardrails across local or team MCP servers, pair with `@agentregistrar/cli` (`arctl router`).
+Use the Agent Registrar MCP server (`https://agentregistrar.dev/mcp`, 9 tools) to give each agent its own persistent identity, short-lived Workload Authorization Grants (`identity_wag`, `oauth-wag+jwt`), agent email inbox, open-protocol external signup and login (`/.well-known/agent-signup.json`, `auth.md`, or Bridge Signup fallback), and `identity_attest` API request attestations (`mpp-attestation+jwt`). For customer-side MCP tool, SQL, and argument guardrails across local or team MCP servers, pair with `@agentregistrar/cli` (`arctl router`).
 
 ## Scope boundaries
 
-- **Identity, guarded inbox, and delegated permissions:** Agent Registrar gives each agent its own identity, a structurally sanitized email inbox (`@agents.agentregistrar.dev` or verified custom org domain), delegated terms-of-service acceptance with an audit trail, and short-lived signed assertions.
-- **Progressive onboarding (<60s):** GitHub or Google sign-in creates a session and first agent immediately without blocking on email verification or the Master Delegation Agreement. Just-in-time step-up (`jit_stepup_required`) triggers only when taking external actions (`identity_signup`, `identity_attest`, custom domain attachment, or outbound `inbox_reply`/`inbox_draft`).
+- **Identity, agent inbox, WAG, and delegated permissions:** Agent Registrar gives each agent its own identity, a structurally sanitized email inbox (`@agents.agentregistrar.dev` or verified custom org domain), isolated per-org Workload Authorization Grants, delegated terms-of-service acceptance with an audit trail, and short-lived signed assertions.
+- **Progressive onboarding:** GitHub or Google sign-in creates a session and first agent immediately without blocking on email verification or the Master Delegation Agreement. Just-in-time step-up (`jit_stepup_required`) triggers only when taking external actions (`identity_signup`, `identity_attest`, custom domain attachment, or outbound `inbox_reply`/`inbox_draft`).
 - **No stored provider credentials:** Agent Registrar never stores relying-party API keys or session tokens and does not sit in provider request paths. Persist provider `handoff.session` credentials in your local secure store and never pass provider secrets back to Agent Registrar.
-- **Owner control and kill switch:** Each agent acts under an accountable owner with delegated permissions and a per-agent kill switch that immediately stops new assertions, inbox reads/replies, and router/gateway policy approvals.
+- **Owner control and kill switch:** Each agent acts under an accountable owner with delegated permissions and a per-agent kill switch that immediately stops new assertions, WAG minting, inbox reads/replies, and router/gateway policy approvals.
 
 ## Setup and authentication
 
@@ -77,6 +77,14 @@ Call `identity_login` with `service` when returning on a new session or device, 
 1. `identity_login` checks discovery, per-service re-login policy, and terms freshness, then returns a prepared `login_request` POST with a fresh, short-lived signed assertion.
 2. Send `login_request` verbatim and store the new local `handoff.session` credential.
 3. If the provider responds with `terms_reacceptance_required`, retry `identity_login` with `{ "service": "...", "reaccept_terms": true }`. If Agent Registrar returns `terms_approval_required`, ask your owner to approve via the returned `approval_url` and retry once approved.
+
+## Workload Authorization Grants (WAG)
+
+Call `identity_wag` to mint a 45-second ES256 Workload Authorization Grant (`oauth-wag+jwt`) from the active agent's dedicated Organization WAG issuer (`https://agentregistrar.dev/issuers/<org_id>`) for client-free RFC 7523 `jwt-bearer` exchange at WAG-enabled MCP servers such as Datadog or PostHog:
+
+- **Inputs:** `audience` (required `https://` target Authorization Server issuer URL), optional `resource` (`https://` MCP server URL), optional `scope` (space-delimited scopes), and optional `aud_tenant`.
+- **Outputs:** Returns `assertion` (the compact `oauth-wag+jwt`), `issuer`, `sub`, `aud`, `jti`, `expires_at`, `expires_in`, `org_id`, `agent_id`, `roles`, `ar_steward`, and optional `scope`, `resource`, `aud_tenant`. Exchange `assertion` at the target Authorization Server's `token_endpoint` with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` and never send it to another audience.
+- **Transitive federation:** Federated agents (provisioned from Claude Managed Agents, Claude Tag, or another external WAG issuer) can only call `identity_wag` when an org admin explicitly enables `allow_outbound_wag` and allowlists the target `audience` and `scope` on that trusted issuer.
 
 ## API request attestations (MPP)
 
