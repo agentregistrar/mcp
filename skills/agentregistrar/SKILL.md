@@ -13,7 +13,7 @@ metadata:
 
 # Agent Registrar
 
-Use the Agent Registrar MCP server (`https://agentregistrar.dev/mcp`) to give each agent its own persistent identity, deterministic guarded email inbox, open-protocol external signup and login (`/.well-known/agent-signup.json`, `auth.md`, or Bridge Signup fallback), and `identity_attest` API request attestations (`mpp-attestation+jwt`). For customer-side MCP tool, SQL, and argument guardrails across local or team MCP servers, pair with `@agentregistrar/cli` (`ar router`).
+Use the Agent Registrar MCP server (`https://agentregistrar.dev/mcp`) to give each agent its own persistent identity, deterministic guarded email inbox, open-protocol external signup and login (`/.well-known/agent-signup.json`, `auth.md`, or Bridge Signup fallback), and `identity_attest` API request attestations (`mpp-attestation+jwt`). For customer-side MCP tool, SQL, and argument guardrails across local or team MCP servers, pair with `@agentregistrar/cli` (`arctl router`).
 
 ## Scope boundaries
 

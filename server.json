@@ -12,6 +12,11 @@
       "sizes": ["any"]
     },
     {
+      "src": "https://agentregistrar.dev/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
       "src": "https://agentregistrar.dev/apple-icon.png",
       "mimeType": "image/png",
       "sizes": ["180x180"]

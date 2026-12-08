@@ -2,7 +2,7 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": ["sdairs", "agentregistrar"],
   "name": "agentregistrar",
-  "description": "Agent Registrar is an 8-tool remote MCP server (identity_whoami, identity_signup, identity_login, identity_record_signup, identity_attest, inbox_read, inbox_reply, inbox_draft) providing per-agent identity, deterministic guarded email inboxes, open-protocol external signups (AIP v2.4.0, auth.md, and Bridge Signup), and MPP API request attestations under verified human owners, paired with @agentregistrar/cli (ar router) for customer-side MCP access control.",
+  "description": "Agent Registrar is an 8-tool remote MCP server (identity_whoami, identity_signup, identity_login, identity_record_signup, identity_attest, inbox_read, inbox_reply, inbox_draft) providing per-agent identity, deterministic guarded email inboxes, open-protocol external signups (AIP v2.4.0, auth.md, and Bridge Signup), and MPP API request attestations under verified human owners, paired with @agentregistrar/cli (arctl router) for customer-side MCP access control.",
   "type": "mcp_server",
   "transport": ["streamable-http"],
   "keywords": [
