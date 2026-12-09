@@ -83,7 +83,7 @@ Call `identity_login` with `service` when returning on a new session or device, 
 Call `identity_wag` to mint a 45-second ES256 Workload Authorization Grant (`oauth-wag+jwt`) from the active agent's dedicated Organization WAG issuer (`https://agentregistrar.dev/issuers/<org_id>`) for client-free RFC 7523 `jwt-bearer` exchange at WAG-enabled MCP servers such as Datadog or PostHog:
 
 - **Inputs:** `audience` (required `https://` target Authorization Server issuer URL), optional `resource` (`https://` MCP server URL), optional `scope` (space-delimited scopes), and optional `aud_tenant`.
-- **Outputs:** Returns `assertion` (the compact `oauth-wag+jwt`), `issuer`, `sub`, `aud`, `jti`, `expires_at`, `expires_in`, `org_id`, `agent_id`, `roles`, `ar_steward`, and optional `scope`, `resource`, `aud_tenant`. Exchange `assertion` at the target Authorization Server's `token_endpoint` with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` and never send it to another audience.
+- **Outputs:** Returns `assertion` (the compact `oauth-wag+jwt`), `issuer`, `sub`, `aud`, `jti`, `expires_at`, `expires_in`, `org_id`, `agent_id`, `roles`, `maintainer`, and optional `scope`, `resource`, `aud_tenant`. Exchange `assertion` at the target Authorization Server's `token_endpoint` with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` and never send it to another audience.
 - **Transitive federation:** Federated agents (provisioned from Claude Managed Agents, Claude Tag, or another external WAG issuer) can only call `identity_wag` when an org admin explicitly enables `allow_outbound_wag` and allowlists the target `audience` and `scope` on that trusted issuer.
 
 ## API request attestations (MPP)
