@@ -36,20 +36,21 @@ openclaw mcp login agentregistrar
 
 ### Hermes Agent
 
-Install the plugin or add to `~/.hermes/config.yaml`:
+Install the plugin or add to the active profile's `config.yaml`:
 
 ```bash
 hermes plugins install agentregistrar
 hermes mcp login agentregistrar
 ```
 
-Manual `~/.hermes/config.yaml` equivalent:
+Manual `config.yaml` equivalent (in the active profile's `config.yaml`):
 
 ```yaml
 mcp_servers:
   agentregistrar:
     url: "https://agentregistrar.dev/mcp"
     auth: oauth
+    trust: untrusted
     enabled: true
 ```
 
