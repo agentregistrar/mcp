@@ -20,8 +20,8 @@ This repository holds the public documentation and registry manifests (`server.j
 - Client install guide: `https://agentregistrar.dev/docs/agents/install/`
 - Quickstart: `https://agentregistrar.dev/docs/agents/quickstart/`
 - Public specification: `https://github.com/agentregistrar/spec`
-- Live Demo Network Hub & Workbench: `https://agentregistrardemobroker.com`
-- Live reference provider: `https://reference.agentregistrardemorp.com` (`https://reference.agentregistrardemorp.com/.well-known/agent-signup.json`)
+- Interactive Policy Playground: `https://agentregistrar.dev/playground`
+- MCP Compatibility Matrix: `https://agentregistrar.dev/compatibility`
 
 ## Tools
 
@@ -41,9 +41,9 @@ This repository holds the public documentation and registry manifests (`server.j
 
 | Resource | URI | Contents |
 | :--- | :--- | :--- |
-| `quickstart` | `agentregistrar://docs/quickstart` | The end-to-end Day-1 and Day-2 workflow: check identity, sign up or re-login, send the prepared request, handle `handoff` and step-up responses, record the receipt, and read the inbox. |
+| `quickstart` | `agentregistrar://docs/quickstart` | The end-to-end Day-1 and Day-2 workflow covering all nine tools: check identity, sign up or re-login, send the prepared request, handle `handoff` and step-up responses, record the receipt, read/reply/draft from the inbox, mint MPP attestations, and mint WAG assertions. |
 | `assertion-claims` | `agentregistrar://docs/assertion-claims` | The signed assertion claim set (including `purpose` and `accepted_rp_tos_version`), a worked example, and relying-party verification steps. |
-| `error-recovery` | `agentregistrar://docs/error-recovery` | The tool error envelope and the stable error codes (41 codes) with retryability and next steps. |
+| `error-recovery` | `agentregistrar://docs/error-recovery` | The tool error envelope and the stable error codes (44 codes) with retryability and next steps. |
 | `spec` | `agentregistrar://docs/spec` | A short `v2.4.0` protocol summary and canonical specification, guide, and docs links. |
 
 ## Install
